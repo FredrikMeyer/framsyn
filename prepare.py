@@ -4,12 +4,13 @@ import json
 from pathlib import Path
 from urllib.request import urlopen
 
-from outlook import mixture, read
+from economy import simulate
+from outlook import read
 
 
 def prepare():
-    curves, total = mixture(read("model.json"), read("outlook.json"))
-    data = {"total": total.tolist(), "curves": {k: v.tolist() for k, v in curves.items()}}
+    params = read("economy.json")
+    data = simulate(read("model.json"), read("outlook.json"), 1, params, params["defaults"])
     Path("baseline.json").write_text(json.dumps(data))
     target = Path("public/python")
     target.mkdir(exist_ok=True, parents=True)

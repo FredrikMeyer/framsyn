@@ -2,15 +2,15 @@
 
 ## Question
 
-What changes if pressure makes one government more willing to negotiate while the other sees a reason to wait? Keep the first general ceasefire in 2027 as the outcome so that we can compare with the original seven-variable model.
+What changes if pressure makes one government more willing to negotiate while the other sees a reason to wait? The outcome is the first general ceasefire in 2027. See [empirical testing](VALIDATION.md) for observed data and model limitations.
 
 ## First release
 
-1. Keep the [expert scenario weights](outlook.json), timing rules and driver overrides. Run the original model alongside the experiment using identical inputs. Treat the scenario weights as judgments about the whole year. Do not sample a new scenario every month.
+1. Keep the [expert scenario weights](outlook.json), timing rules and driver overrides. Treat the scenario weights as judgments about the whole year. Do not sample a new scenario every month.
 2. Model Russian oil receipts, liquid reserves, debt, inflation and borrowing costs as continuous quantities. Track the monthly financing gap. Reserves can cover only part of it, and new borrowing raises subsequent debt service.
 3. Estimate each government's willingness to enter talks separately. Allow Russian fiscal pressure to encourage talks and Ukrainian strain to give Moscow a reason to wait. Require compatible terms and implementation as well as willingness on both sides.
-4. Use reproducible NumPy simulations in the existing Pyodide worker. Average first-event survival over paths. Keep the exact v1 calculation as a reference and compare all twelve months in native Python and the browser.
-5. Show users which assumptions drive the difference. Expose the oil shock, initial reserves, both willingness assumptions and the chance of compatible terms. Start with transparent synthetic parameters.
+4. Use reproducible NumPy simulations in the existing Pyodide worker. Average first-event survival over paths. Compare all twelve months in native Python and the browser.
+5. Show users which assumptions drive the result. Expose the oil shock, initial reserves, both willingness assumptions and the chance of compatible terms. Start with transparent synthetic parameters.
 
 ## Next experiments
 
@@ -22,13 +22,13 @@ What changes if pressure makes one government more willing to negotiate while th
 
 ## Interpretation
 
-Only the starting scenario weights come from the [December 2026 expert assessment](https://en.interfax.com.ua/news/blog/1254314-amp.html). The 55% attrition regime rules out a ceasefire by construction. The July opening and remaining assumptions constrain both models. Their difference measures sensitivity to those modeling choices, not forecast accuracy.
+Only the starting scenario weights come from the [December 2026 expert assessment](https://en.interfax.com.ua/news/blog/1254314-amp.html). The 55% attrition regime rules out a ceasefire by construction. The July opening and remaining assumptions constrain the model.
 
 ## Implemented experiment
 
 Run `python economy.py` or open [the simulator](https://fredrikmeyer.net/framsyn/#experiment). See [economy.json](economy.json) for the synthetic starting values and [economy.py](economy.py) for the equations.
 
-The simulator draws 2,048 paths per scenario with a fixed seed, reusing random draws across edits. Six binary nodes follow the v1 transition equations. After drawing the new oil regime and personnel gap, v2 replaces the fiscal stress equation with a financing model. This stress feeds into next month's replacement gap.
+The simulator draws 2,048 paths per scenario with a fixed seed, reusing random draws across edits. Six binary nodes follow the transition equations in model.json. After drawing the new oil regime and personnel gap, the simulation computes fiscal stress from the financing model. This stress feeds into next month's replacement gap.
 
 ### Financing
 
@@ -50,7 +50,6 @@ All figures use the default seed. Each row changes one input from the defaults.
 
 | Assumption | First general ceasefire by December 2027 |
 | --- | ---: |
-| Original v1 model | 10.41% |
 | v2 defaults | 10.57% |
 | Oil receipts at 70% of reference | 11.29% |
 | Initial reserves doubled | 9.27% |

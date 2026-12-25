@@ -31,15 +31,15 @@ const nodes: Record<keyof typeof model.nodes, [string, string]> = {
   ],
   ru_fiscal_stress: [
     "Russian fiscal stress",
-    "The Russian government struggles to finance its spending. This increases the chance of a personnel shortfall next month. It raises ceasefire odds in v1 and Russian willingness to talk in v2.",
+    "The Russian government struggles to finance its spending. This increases the chance of a personnel shortfall next month. It also raises Russian willingness to talk.",
   ],
   ru_replacement_gap: [
     "Russian replacement gap",
-    "Personnel losses exceed available replacements. A gap raises ceasefire odds in v1. In v2 it makes Russia more willing to talk and Ukraine less willing. Next month it makes mobilisation and fiscal stress more likely and Ukrainian strain less likely.",
+    "Personnel losses exceed available replacements. A gap makes Russia more willing to talk and Ukraine less willing. Next month it makes mobilisation and fiscal stress more likely and Ukrainian strain less likely.",
   ],
   ua_strain: [
     "Ukrainian strain",
-    "Ukraine faces severe military or economic pressure. In v1 this raises ceasefire odds. In v2 it makes Ukraine more willing to talk but gives Russia a reason to wait.",
+    "Ukraine faces severe military or economic pressure. This makes Ukraine more willing to talk but gives Russia a reason to wait.",
   ],
 }
 

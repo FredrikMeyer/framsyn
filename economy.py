@@ -1,4 +1,4 @@
-"""Hybrid v2 experiment. All economic units and bargaining parameters are synthetic."""
+"""Hybrid simulation. All economic units and bargaining parameters are synthetic."""
 import math
 
 import numpy as np
@@ -30,7 +30,7 @@ def simulate(config, outlook, odds, params, controls):
         probability(controls[key] / 100)
     if not 0 <= controls["reserves"] <= 200 or not 0 <= controls["oil"] <= 200:
         raise ValueError("Invalid economic controls")
-    model = Model(config["nodes"], config["ceasefire"])
+    model = Model(config["nodes"])
     flags = 2 ** np.arange(len(model.names) - 1, -1, -1)
     n = params["paths"]
     metrics = ("oil", "reserves", "debt", "inflation", "rate", "russia", "ukraine")
@@ -41,7 +41,7 @@ def simulate(config, outlook, odds, params, controls):
         scenario = outlook["assumptions"][name]
         # Common random numbers keep comparisons stable when users edit inputs.
         rng = np.random.default_rng(params["seed"])
-        state = rng.choice(len(model.states), size=n, p=model.initial.mass)
+        state = rng.choice(len(model.states), size=n, p=model.initial)
         reserves = np.full(n, controls["reserves"], dtype=float)
         debt = np.full(n, params["opening_debt"], dtype=float)
         inflation = np.full(n, params["opening_inflation"])
@@ -97,6 +97,6 @@ def simulate(config, outlook, odds, params, controls):
 if __name__ == "__main__":
     settings = read("economy.json")
     result = simulate(read("model.json"), read("outlook.json"), 1, settings, settings["defaults"])
-    print("Illustrative v2 cumulative probability by month")
+    print("Illustrative cumulative probability by month")
     for month, value in enumerate(result["total"], 1):
         print(f"{month:02}  {value:.2%}")

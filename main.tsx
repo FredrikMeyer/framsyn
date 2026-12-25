@@ -138,7 +138,7 @@ function App() {
   const [overrides, setOverrides] = useState<Record<string, number>>({})
   const [status, setStatus] = useState("Loading Python")
   const [snapshot, setSnapshot] = useState({
-    result: baseline as typeof baseline & { experiment?: ExperimentResult },
+    result: baseline as ExperimentResult,
     weights: defaults,
   })
   const sum = weights.reduce((a, b) => a + Number(b), 0)
@@ -173,7 +173,7 @@ function App() {
     )
     return () => clearTimeout(timer)
   }, [weights, odds, overrides, valid, controls])
-  const { total, curves, experiment } = snapshot.result
+  const { total, curves } = snapshot.result
   const delta = (total[11] - baseline.total[11]) * 100
   const contributions = scenarios.map(
     (k, i) => curves[k][11] * Number(snapshot.weights[i]),
@@ -322,7 +322,7 @@ function App() {
           <div className="results">
             <section>
               <div className="row">
-                <h2>Ceasefire by December · v1</h2>
+                <h2>Ceasefire by December</h2>
                 <small className="status" role="status">
                   {valid ? status : "Paused"}
                 </small>
@@ -369,101 +369,12 @@ function App() {
               </small>
             </section>
             <section id="experiment">
-              {status !== "Simulation ready" || !valid ? (
-                <small>
-                  {valid ? status : "Paused"} · Showing last available results
-                </small>
-              ) : null}
-              <h2>Economy and talks · v2</h2>
-              <p>
-                A ceasefire requires both governments to enter talks, accept
-                compatible terms and implement an agreement. Compare with v1
-                using the same scenario weights, drivers and odds adjustment.
-              </p>
-              {experiment ? (
-                <>
-                  <div className="estimate" aria-live="polite">
-                    {pct(experiment.total[11])}
-                    <span>
-                      {experiment.total[11] > total[11] ? "+" : ""}
-                      {((experiment.total[11] - total[11]) * 100).toFixed(2)} pp
-                      vs v1
-                    </span>
-                  </div>
-                  <div className="legend">
-                    <span>v2 experiment</span>
-                    <span>v1 simulation</span>
-                  </div>
-                  <Chart
-                    values={experiment.total}
-                    reference={total}
-                    label="v1"
-                  />
-                  <details>
-                    <summary>Compare monthly probabilities</summary>
-                    <table>
-                      <thead>
-                        <tr>
-                          <th>By end of</th>
-                          <th>v1</th>
-                          <th>v2</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {months.map((m, i) => (
-                          <tr key={m}>
-                            <td>{m}</td>
-                            <td>{pct(total[i])}</td>
-                            <td data-experiment={experiment.total[i]}>
-                              {pct(experiment.total[i])}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </details>
-                  <details>
-                    <summary>Contribution by scenario</summary>
-                    <table>
-                      <thead>
-                        <tr>
-                          <th>Scenario</th>
-                          <th>Within scenario</th>
-                          <th>Contribution</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {scenarios.map((k, i) => (
-                          <tr key={k}>
-                            <td>{k}</td>
-                            <td>{pct(experiment.curves[k][11])}</td>
-                            <td>
-                              {(
-                                experiment.curves[k][11] *
-                                Number(snapshot.weights[i])
-                              ).toFixed(2)}{" "}
-                              pp
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </details>
-                  <Diagnostics result={experiment} />
-                  <small className="note">
-                    Synthetic assumptions · {settings.paths.toLocaleString()}{" "}
-                    paths per scenario ·{" "}
-                    <a href="https://github.com/FredrikMeyer/framsyn/blob/main/MODEL_V2.md">
-                      Model notes ↗
-                    </a>
-                  </small>
-                </>
-              ) : (
-                <p>{warning || "Loading the experimental model…"}</p>
-              )}
+              <h2>Economy and talks</h2>
+              <p>Both sides must enter talks, find compatible terms and implement an agreement.</p>
+              <Diagnostics result={snapshot.result} />
             </section>
             <section>
-              <h2>What contributes to v1?</h2>
+              <h2>What contributes to the result?</h2>
               <div className="stack">
                 {contributions.map((c, i) => (
                   <i key={i} style={{ flex: c }} />
@@ -512,10 +423,9 @@ function App() {
           </p>
           <p>
             The odds slider scales monthly odds before converting them to
-            probabilities. The v1 model assumes pressure on either side makes
-            agreement more likely. This assumption is untested.{" "}
-            <a href="https://github.com/FredrikMeyer/framsyn/blob/main/REPORT.md">
-              Read the model report ↗
+            probabilities. Pressure on one side can give the other a reason to wait. The bargaining assumptions remain untested.{" "}
+            <a href="https://github.com/FredrikMeyer/framsyn/blob/main/VALIDATION.md">
+              View empirical tests ↗
             </a>
           </p>
         </footer>

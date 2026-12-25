@@ -53,8 +53,8 @@ export function Parameters({
 }) {
   return (
     <fieldset className="params">
-      <legend>Economy and talks · v2</legend>
-      <small>Illustrative assumptions for the experiment only.</small>
+      <legend>Economy and talks</legend>
+      <small>Illustrative assumptions. Reset restores the defaults.</small>
       {fields.map(([key, title, help, max]) => (
         <div key={key}>
           <label className="row" htmlFor={key + "-input"}>

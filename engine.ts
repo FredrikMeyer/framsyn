@@ -14,7 +14,7 @@ async function start(base: string) {
   py.FS.writeFile("outlook.py", outlookSource)
   py.FS.writeFile("economy.py", economySource)
   py.runPython(
-    "from economy import simulate; import json; from outlook import mixture",
+    "from economy import simulate; import json",
   )
   return py
 }
@@ -38,8 +38,7 @@ self.onmessage = async ({ data }) => {
     )
     const result = py.runPython(`
 args = json.loads(payload)
-curves, total = mixture(*args[:3])
-json.dumps(dict(experiment=simulate(*args), total=total.tolist(), curves={k: v.tolist() for k, v in curves.items()}))
+json.dumps(simulate(*args))
 `)
     self.postMessage({ id, result: JSON.parse(result) })
   } catch (e) {

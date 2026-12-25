@@ -5,7 +5,7 @@ import numpy as np
 from playwright.sync_api import expect, sync_playwright
 
 from economy import simulate
-from outlook import mixture, read
+from outlook import read
 
 
 def check(page):
@@ -16,18 +16,11 @@ def check(page):
     settings = read("economy.json")
 
     def compare(odds=1, **edits):
-        expected = mixture(config, outlook, odds)[1]
-        expect(status).to_have_text("Simulation ready", timeout=30000)
-        page.wait_for_function("""v => Math.abs(Number(document.querySelectorAll("[data-value]")[11].dataset.value) - v) < 1e-12""", arg=float(expected[-1]), timeout=5000)
-        actual = values.evaluate_all("cells => cells.map(c => +c.dataset.value)")
-        np.testing.assert_allclose(actual, expected, atol=1e-12, rtol=0)
-
         controls = dict(settings["defaults"], **edits)
-        v2 = simulate(config, outlook, odds, settings, controls)["total"]
-        cells = page.locator("[data-experiment]")
-        expect(cells).to_have_count(12)
-        actual = cells.evaluate_all("cells => cells.map(c => +c.dataset.experiment)")
-        np.testing.assert_allclose(actual, v2, atol=1e-10, rtol=0)
+        expected = simulate(config, outlook, odds, settings, controls)["total"]
+        expect(status).to_have_text("Simulation ready", timeout=30000)
+        actual = values.evaluate_all("cells => cells.map(c => +c.dataset.value)")
+        np.testing.assert_allclose(actual, expected, atol=1e-10, rtol=0)
 
     page.goto(os.getenv("SITE_URL", "http://127.0.0.1:4173/"))
     compare()
@@ -50,7 +43,7 @@ def check(page):
         scenario.setdefault("force", {})["eu_aid_high"] = 1
     compare(2)
     page.get_by_role("slider", name="Compatible terms").press("Home")
-    expect(page.locator("[data-experiment]").last).to_have_text("0.00%")
+    expect(values.last).to_have_text("0.00%")
     compare(2, terms=0)
     page.get_by_role("button", name="Reset").click()
     outlook = read("outlook.json")

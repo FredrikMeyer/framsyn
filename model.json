@@ -2,43 +2,67 @@
   "nodes": {
     "us_aid_high": {
       "prior": 0.5,
-      "transition": {"intercept": -2.5, "effects": {"us_aid_high": 5}}
+      "transition": {
+        "intercept": -2.5,
+        "effects": {
+          "us_aid_high": 5
+        }
+      }
     },
     "eu_aid_high": {
       "prior": 0.6,
-      "transition": {"intercept": -1.4, "effects": {"eu_aid_high": 4, "us_aid_high": -0.7}}
+      "transition": {
+        "intercept": -1.4,
+        "effects": {
+          "eu_aid_high": 4,
+          "us_aid_high": -0.7
+        }
+      }
     },
     "oil_revenue_high": {
       "prior": 0.5,
-      "transition": {"intercept": -2, "effects": {"oil_revenue_high": 4}}
+      "transition": {
+        "intercept": -2,
+        "effects": {
+          "oil_revenue_high": 4
+        }
+      }
     },
     "ru_fiscal_stress": {
-      "prior": 0.5,
-      "transition": {"intercept": -1.3, "effects": {"ru_fiscal_stress": 3.5, "oil_revenue_high": -1.6, "ru_replacement_gap": 0.7}}
+      "prior": 0.5
     },
     "ru_replacement_gap": {
       "prior": 0.5,
-      "transition": {"intercept": -2, "effects": {"ru_replacement_gap": 2.9, "ru_fiscal_stress": 1.2, "ru_mobilization": -1.7}}
+      "transition": {
+        "intercept": -2,
+        "effects": {
+          "ru_replacement_gap": 2.9,
+          "ru_fiscal_stress": 1.2,
+          "ru_mobilization": -1.7
+        }
+      }
     },
     "ru_mobilization": {
       "prior": 0.1,
-      "transition": {"intercept": -4, "effects": {"ru_mobilization": 4, "ru_replacement_gap": 1.8}}
+      "transition": {
+        "intercept": -4,
+        "effects": {
+          "ru_mobilization": 4,
+          "ru_replacement_gap": 1.8
+        }
+      }
     },
     "ua_strain": {
       "prior": 0.5,
-      "transition": {"intercept": -0.3, "effects": {"ua_strain": 3.2, "us_aid_high": -1, "eu_aid_high": -1.3, "ru_replacement_gap": -0.7}}
+      "transition": {
+        "intercept": -0.3,
+        "effects": {
+          "ua_strain": 3.2,
+          "us_aid_high": -1,
+          "eu_aid_high": -1.3,
+          "ru_replacement_gap": -0.7
+        }
+      }
     }
-  },
-  "ceasefire": {
-    "intercept": -4.8,
-    "effects": {"ru_fiscal_stress": 0.9, "ru_replacement_gap": 0.6, "ua_strain": 0.7}
-  },
-  "scenarios": {
-    "Baseline": {},
-    "Both aid streams high": {"us_aid_high": 1, "eu_aid_high": 1},
-    "US low, Europe high": {"us_aid_high": 0, "eu_aid_high": 1},
-    "Both aid streams low": {"us_aid_high": 0, "eu_aid_high": 0},
-    "Low Russian oil revenue": {"oil_revenue_high": 0},
-    "Sustained mobilization": {"ru_mobilization": 1}
   }
 }
