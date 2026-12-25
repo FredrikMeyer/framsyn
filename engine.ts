@@ -3,7 +3,7 @@ import settings from "./economy.json"
 import modelSource from "./framsyn.py?raw"
 import outlookSource from "./outlook.py?raw"
 import config from "./model.json"
-import outlook from "./outlook.json"
+import fiscalSource from "./fiscal.py?raw"
 
 async function start(base: string) {
   const url = base + "pyodide.mjs"
@@ -13,8 +13,9 @@ async function start(base: string) {
   py.FS.writeFile("framsyn.py", modelSource)
   py.FS.writeFile("outlook.py", outlookSource)
   py.FS.writeFile("economy.py", economySource)
+  py.FS.writeFile("fiscal.py", fiscalSource)
   py.runPython(
-    "from economy import simulate; import json",
+    "from fiscal import compare; from economy import simulate; import json",
   )
   return py
 }
@@ -25,7 +26,15 @@ self.onmessage = async ({ data }) => {
   try {
     runtime ??= start(base)
     const py = await runtime
-    const inputs = structuredClone(outlook)
+    if (data.fiscal) {
+      py.globals.set("payload", JSON.stringify([config, settings, controls]))
+      const result = py.runPython("json.dumps(compare(*json.loads(payload)))")
+      self.postMessage({ id, result: JSON.parse(result) })
+      return
+    }
+    const inputs = structuredClone(
+      data.outlook,
+    ) as typeof import("./outlook.json")
     inputs.weights = weights
     for (const scenario of Object.values(inputs.assumptions)) {
       Object.assign(scenario, {

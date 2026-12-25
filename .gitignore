@@ -4,3 +4,4 @@ node_modules/
 dist/
 public/python/
 baseline.json
+fiscal-baseline.json

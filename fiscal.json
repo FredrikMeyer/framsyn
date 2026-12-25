@@ -1,0 +1,10 @@
+{
+  "shock": -30,
+  "start": 1,
+  "duration": 6,
+  "threshold": 10,
+  "reserves": 60,
+  "debt": 480,
+  "spending": 100,
+  "spread": 0
+}

@@ -413,3 +413,55 @@ footer {
   margin: 0;
   font-weight: 600;
 }
+.links a[aria-current] {
+  border-bottom: 2px solid #007563;
+}
+.f-slider {
+  display: block;
+  margin-top: 20px;
+  font-weight: 550;
+  font-size: 14px;
+}
+.f-slider input[type="range"] {
+  margin-top: 10px;
+}
+.dates {
+  margin: 12px 0;
+  font-size: 14px;
+}
+.dates label {
+  flex: 1;
+}
+.dates select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+.metric {
+  margin-top: 18px;
+  max-width: 100%;
+}
+.export {
+  margin-top: 16px;
+  background: #006756;
+  color: white;
+}
+.export:hover {
+  background: #174e45;
+}
+.export:disabled {
+  opacity: 0.6;
+}
+@media (max-width: 650px) {
+  header > .row {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 0;
+  }
+  .links {
+    width: 100%;
+    gap: 8px;
+    font-size: 13px;
+  }
+}

@@ -1,8 +1,18 @@
 # Framsyn
 
-Framsyn simulates monthly economic and political scenarios related to the Russia–Ukraine war. The current model links public finances and negotiations to the probability of a first general ceasefire. The [roadmap](ROADMAP.md) starts with a standalone simulator for Russia’s economy.
+Framsyn simulates monthly economic and political scenarios related to the Russia–Ukraine war. Choose a standalone fiscal scenario or explore the chance of a first general ceasefire. See the [roadmap](ROADMAP.md) for upcoming work.
 
-[Live simulator](https://fredrikmeyer.net/framsyn/) · [Model design](MODEL_V2.md) · [Empirical testing](VALIDATION.md)
+[Russian economy](https://fredrikmeyer.net/framsyn/?view=economy) · [Ceasefire](https://fredrikmeyer.net/framsyn/) · [Model design](MODEL_V2.md) · [Empirical testing](VALIDATION.md)
+
+## Standalone economy
+
+Run `python fiscal.py --shock -30 --start 1 --duration 6 --threshold 10` or open the economy view. By default, only January through June oil receipts change. The two runs use the same pseudorandom draws. All paths continue through December without negotiation weights or ceasefire selection. The baseline keeps the original opening stocks, spending and rates. Both runs use the same threshold.
+
+One unit is 1% of a reference month’s spending. The rate adjustment is in percentage points. A monthly deficit reduces reserves by up to half the shortfall, with the rest added to debt. A surplus adds to reserves. Borrowing is unlimited. The accounting check is change in reserves minus change in debt equals the budget balance, on every path each month.
+
+Select a chart metric or export both monthly series as CSV. Stocks and flows are means. The risk column is the cumulative fraction of paths with month-end reserves at or below the chosen level. The `first` column gives that month’s first crossing probability. The `never` column is the fraction without a crossing in 2027. Rates and probabilities are fractions. Controls are prefixed with `input_`. See `python fiscal.py --help` for the corresponding input names. All figures are illustrative.
+
+## Ceasefire preset
 
 The baseline is the economy and negotiations model with default inputs. The expert weights describe scenarios. Economic and bargaining parameters remain illustrative. A first retrospective inflation test is included. Ceasefire probabilities remain uncalibrated.
 
@@ -47,4 +57,3 @@ python check_site.py
 ```
 
 Set `SITE_URL` to use another preview URL and `CHROMIUM` for an existing Chromium executable. The checks compare all 12 monthly probabilities to native Python on desktop and mobile, including edited weights, an override, invalid inputs and reset.
-

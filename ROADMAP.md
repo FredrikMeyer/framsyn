@@ -2,11 +2,11 @@
 
 Framsyn should let people ask several questions about the same future. Start with Russia’s economy, Western support for Ukraine and negotiations. Keep the monthly time step and a shared scenario editor. Add a new outcome when it has a clear definition, useful controls and a way to test it.
 
-The [current simulator](MODEL_V2.md) estimates a first general ceasefire in 2027. Economic figures currently describe paths where fighting continues into the month. The steps below describe planned work.
+The [ceasefire preset](MODEL_V2.md) conditions economic diagnostics on fighting continuing into each month. The [standalone economy](https://fredrikmeyer.net/framsyn/?view=economy) follows all paths for twelve months.
 
 ## First milestone — explore Russia’s economy independently
 
-A user lowers oil receipts by 30% for six months and compares the resulting budget balance, reserves and interest costs with an unchanged baseline. They can ask when reserves first fall below a chosen threshold, see the share of paths where this never happens and download both trajectories. No negotiation assumptions are required.
+A user lowers oil receipts by 30% for six months and compares the resulting budget balance, reserves and interest costs with an unchanged baseline. They can ask when reserves first reach or fall below a chosen threshold, see the share of paths where this never happens and download both trajectories. No negotiation assumptions are required.
 
 | View | Example question | Outputs |
 | --- | --- | --- |
@@ -44,8 +44,8 @@ A user lowers oil receipts by 30% for six months and compares the resulting budg
 
 ## First release checks
 
-- [ ] Run the economy from Python and Pyodide without loading negotiation weights.
-- [ ] Reproduce the six-month oil shock example and verify stock-flow identities.
-- [ ] Show default and edited economic trajectories side by side on mobile and desktop.
-- [ ] Verify threshold probabilities against hand-computed paths, including paths with no crossing.
-- [ ] Preserve the existing 2027 ceasefire preset and compare its monthly values with the current implementation.
+- [x] Run the economy from Python and Pyodide without loading negotiation weights.
+- [x] Reproduce the six-month oil shock example and verify stock-flow identities.
+- [x] Show default and edited economic trajectories side by side on mobile and desktop.
+- [x] Verify threshold probabilities against hand-computed paths, including paths with no crossing.
+- [x] Preserve the existing 2027 ceasefire preset and compare its monthly values with the current implementation.
