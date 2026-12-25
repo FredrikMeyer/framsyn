@@ -76,15 +76,21 @@ class Model:
             raise ValueError("Continued conflict has zero probability")
         return self.observe(Belief(ongoing / ongoing.sum()), evidence)
 
-    def forecast(self, belief, months, force=None):
+    def forecast(self, belief, months, force=None, *, first_month=1):
         """CDF of first ceasefire. Interventions apply from month 1 onward."""
+        if type(first_month) is not int or first_month < 1:
+            raise ValueError("First eligible month must be positive")
         if months < 1:
             raise ValueError("Horizon must be positive")
         transition = self.transition(force)
         mass = belief.mass
         events = []
-        for _ in range(months):
+        for month in range(1, months + 1):
             predicted = mass @ transition
+            if month < first_month:
+                events.append(0.0)
+                mass = predicted
+                continue
             events.append(predicted @ self.hazard)
             mass = predicted * (1 - self.hazard)
         return np.cumsum(events)
