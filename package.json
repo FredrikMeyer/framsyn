@@ -1,0 +1,23 @@
+{
+  "name": "framsyn",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --base ./",
+    "build": "tsc --noEmit && vite build --base ./",
+    "preview": "vite preview --base ./",
+    "predev": "python prepare.py",
+    "prebuild": "python prepare.py"
+  },
+  "dependencies": {
+    "@observablehq/plot": "0.6.17",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
+  }
+}

@@ -4,6 +4,12 @@
 
 Build an interactive website where people can explore how assumptions about the Russia–Ukraine war change the simulated probability of a first general ceasefire. Start with the 2027 outlook in `REPORT.md`.
 
+## Website architecture
+
+Use React and TypeScript with Vite and Observable Plot. Run the existing Python and NumPy inference code through Pyodide in a dedicated Web Worker. Keep chart rendering in the UI thread. Use the Python-generated baseline during startup and preserve the last valid results while updates are pending.
+
+Target GitHub Pages with relative asset paths and a static build. No application server is required. Keep runtime assets pinned in `runtime.sha256`. Regenerate the baseline from source via `prepare.py`, never by editing output files. Run `npm run build` and exercise the built website with `check_site.py` after changes.
+
 ## First usable version
 
 - Open with the published default scenario weights and a monthly cumulative probability chart. Explain what counts as a ceasefire and when the simulation starts.

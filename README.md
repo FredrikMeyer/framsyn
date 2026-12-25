@@ -6,7 +6,35 @@ A monthly dynamic Bayesian network for exploring how assumptions about the Russi
 
 **The core model parameters and sample observations are synthetic.** The model has no fitted parameters or historical validation. Use it to inspect assumptions. For example, the default equation assumes strain on either side increases the chance of a ceasefire. This explains why reducing aid can raise the simulated probability. The model says nothing about the terms, durability or desirability of a ceasefire.
 
-## Run
+## Interactive website
+
+With Node 22 or 24 and Python 3.12, run the following from the repository root.
+
+```sh
+python -m pip install -r requirements.txt
+npm ci
+npm run dev
+```
+
+Open the local Vite URL. Try moving 10 points from managed attrition to eroding support. The year-end result should move from 10.41% to 12.92%. Changes stay in the browser.
+
+React and Observable Plot display a precomputed baseline while a Web Worker loads Pyodide and NumPy. Both the browser and the CLI run the same Python code. The first build or dev start downloads verified runtime files from jsDelivr (about 17 MB). Subsequent builds reuse the local cache. Restart the dev server after changing model inputs to regenerate the baseline.
+
+### Static build and browser tests
+
+Run `npm run build` then `npm run preview`. The contents of `dist/` are ready for GitHub Pages, including the Python runtime. Serve the files over HTTP or HTTPS.
+
+In a second terminal, run the browser checks against the preview.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python check_site.py
+```
+
+Set `SITE_URL` to use another preview URL and `CHROMIUM` for an existing Chromium executable. The checks compare all 12 monthly probabilities to native Python on desktop and mobile, including edited weights, an override, invalid inputs and reset.
+
+## Run the Python model
 
 Tested on Python 3.12. From the repository root, run
 
