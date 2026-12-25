@@ -1,0 +1,17 @@
+{
+  "source": "https://en.interfax.com.ua/news/blog/1254314-amp.html",
+  "published": "2026-12-17",
+  "year": 2027,
+  "weights": {
+    "Managed attrition": 0.55,
+    "Ceasefire opening": 0.15,
+    "Support erodes": 0.25,
+    "Sudden rupture": 0.05
+  },
+  "assumptions": {
+    "Managed attrition": {"first_month": 13},
+    "Ceasefire opening": {"first_month": 7, "force": {"oil_revenue_high": 0}},
+    "Support erodes": {"force": {"eu_aid_high": 0, "oil_revenue_high": 1}},
+    "Sudden rupture": {}
+  }
+}
