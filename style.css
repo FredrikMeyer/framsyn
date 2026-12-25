@@ -339,3 +339,41 @@ footer {
     margin-right: 4px;
   }
 }
+.guide-link {
+  display: inline-block;
+  font-size: 14px;
+  margin-top: 12px;
+}
+#variables,
+#assumptions {
+  scroll-margin-top: 16px;
+}
+#variables h3 {
+  margin: 24px 0 6px;
+  font-size: 16px;
+  color: #006756;
+}
+#variables dl {
+  margin: 0 0 16px;
+}
+#variables dl div {
+  display: grid;
+  grid-template-columns: minmax(175px, 24%) 1fr;
+  gap: 18px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e1e7e2;
+}
+#variables dt {
+  font-weight: 600;
+}
+#variables dd {
+  margin: 0;
+  color: #435852;
+  max-width: 76ch;
+}
+@media (max-width: 650px) {
+  #variables dl div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

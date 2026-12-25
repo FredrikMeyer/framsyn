@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client"
 import * as Plot from "@observablehq/plot"
 import outlook from "./outlook.json"
 import baseline from "./baseline.json"
+import VariableGuide, { scenarioId } from "./VariableGuide"
 import "./style.css"
 
 const months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")
@@ -194,7 +195,7 @@ function App() {
           ceasefire in 2027.
         </p>
         <div className="layout">
-          <aside>
+          <aside id="assumptions" tabIndex={-1}>
             <div className="row">
               <h2>Assumptions</h2>
               <button
@@ -207,6 +208,9 @@ function App() {
                 ↺ Reset
               </button>
             </div>
+            <a className="guide-link" href="#variables">
+              What do these variables mean?
+            </a>
             <div className="row section">
               <b>Scenario weights</b>
               <span className={valid ? "badge" : "bad"}>
@@ -226,6 +230,7 @@ function App() {
                     max="100"
                     step="any"
                     aria-label={k}
+                    aria-describedby={`weight-help ${scenarioId(k)}`}
                     value={weights[i]}
                     onChange={(e) =>
                       setWeights(
@@ -249,6 +254,7 @@ function App() {
               </span>
               <input
                 aria-label="Monthly ceasefire odds"
+                aria-describedby="odds-help"
                 type="range"
                 min=".5"
                 max="2"
@@ -273,6 +279,7 @@ function App() {
                 <label className="row driver" key={key}>
                   {name}
                   <select
+                    aria-describedby={`${key} override-help`}
                     value={overrides[key] ?? ""}
                     onChange={(e) => {
                       const next = { ...overrides }
@@ -375,6 +382,7 @@ function App() {
             </section>
           </div>
         </div>
+        <VariableGuide />
         <footer id="method">
           <h2>How to read this simulation</h2>
           <p>

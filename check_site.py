@@ -21,6 +21,12 @@ def check(page):
 
     page.goto(os.getenv("SITE_URL", "http://127.0.0.1:4173/"))
     compare()
+    for key in config["nodes"]:
+        expect(page.locator(f"#variables dd#{key}")).to_be_visible()
+    controls = page.locator("aside input, aside select")
+    assert controls.count() == 9
+    assert controls.evaluate_all("""els => els.every(el => el.getAttribute("aria-describedby")
+        ?.split(" ").every(id => document.getElementById(id)?.textContent.trim()))""")
     page.get_by_label("Managed attrition").fill("45")
     expect(status).to_have_text("Paused")
     expect(page.get_by_label("Support erodes")).to_have_value("25")
