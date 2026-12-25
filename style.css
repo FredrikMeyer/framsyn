@@ -377,3 +377,39 @@ footer {
     gap: 4px;
   }
 }
+.params {
+  border: 0;
+  margin: 26px 0 0;
+  padding: 0;
+  min-width: 0;
+}
+.params legend {
+  font-weight: 700;
+  font-size: 17px;
+  padding: 0 0 6px;
+}
+.params label {
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.params input[type="range"] {
+  margin: 8px 0 4px;
+}
+#experiment {
+  border-top: 3px solid #007563;
+}
+#experiment details {
+  margin-top: 12px;
+}
+.metrics div {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid #e1e7e2;
+}
+.metrics dd {
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+  font-weight: 600;
+}
