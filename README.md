@@ -1,6 +1,6 @@
 # Framsyn
 
-A monthly dynamic Bayesian network for exploring how assumptions about the Russia–Ukraine war affect the probability of a first ceasefire.
+Framsyn simulates monthly economic and political scenarios related to the Russia–Ukraine war. The current model links public finances and negotiations to the probability of a first general ceasefire. The [roadmap](ROADMAP.md) starts with a standalone simulator for Russia’s economy.
 
 [Live simulator](https://fredrikmeyer.net/framsyn/) · [Model design](MODEL_V2.md) · [Empirical testing](VALIDATION.md)
 
