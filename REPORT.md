@@ -4,6 +4,10 @@
 
 The expert scenarios alone give a **0–45% bound** on a general ceasefire taking effect during 2027, assuming fighting continues into January. The largest scenario rules it out. The others leave room for an agreement without specifying its probability. The model fills that gap with illustrative assumptions and gives **10.4% by December**, including **4.3% by June**. Temporary holiday pauses do not count.
 
+![Monthly sensitivity, scenario probabilities and contributions to the first-ceasefire forecast](outlook.svg)
+
+Regenerate the figure with `python -m pip install matplotlib` followed by `python plots.py`.
+
 ## What drives the result?
 
 [United Ukraine’s 17 December outlook](https://en.interfax.com.ua/news/blog/1254314-amp.html) supplies the scenario weights. I used the full 5% ceiling for a sudden break to make the weights sum to one. Each scenario covers the whole year. The last two columns come from Framsyn.
