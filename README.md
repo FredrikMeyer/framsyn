@@ -2,7 +2,9 @@
 
 A monthly dynamic Bayesian network for exploring how assumptions about the Russia–Ukraine war affect the probability of a first ceasefire.
 
-**All numbers and reports are synthetic.** The model has no fitted parameters or historical validation. Use it to inspect assumptions. For example, the default equation assumes strain on either side increases the chance of a ceasefire. This explains why reducing aid can raise the simulated probability. The model says nothing about the terms, durability or desirability of a ceasefire.
+**[2027 scenario report](REPORT.md)** · Run `python outlook.py` for the expert-weighted analysis and sensitivity checks. [outlook.json](outlook.json) separates United Ukraine’s scenario weights from our assumptions.
+
+**The core model parameters and sample observations are synthetic.** The model has no fitted parameters or historical validation. Use it to inspect assumptions. For example, the default equation assumes strain on either side increases the chance of a ceasefire. This explains why reducing aid can raise the simulated probability. The model says nothing about the terms, durability or desirability of a ceasefire.
 
 ## Run
 
