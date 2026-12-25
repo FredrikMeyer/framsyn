@@ -21,7 +21,7 @@ In the negotiating scenario, Russian oil revenue stays low and the earliest agre
 
 ## Which assumptions matter?
 
-- Halving or doubling monthly ceasefire odds gives **5.7–17.9%**. This is a sensitivity range, not a confidence interval.
+- Halving or doubling monthly ceasefire odds gives **5.66–17.85%**. This is a sensitivity range, not a confidence interval.
 - Shifting 10 percentage points from attrition to weakening support raises the result to **12.9%**.
 - Keeping the expert weights fixed but assuming a 50% chance of agreement if support weakens raises it to **16.6%**.
 
